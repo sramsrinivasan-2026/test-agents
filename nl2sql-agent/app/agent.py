@@ -15,25 +15,31 @@
 
 import os
 import google.auth
+from dotenv import load_dotenv
 from google.cloud import bigquery
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
 from google.genai import types
 
+# Load environment variables from .env.sriram-argolis file if it exists
+load_dotenv(".env.sriram-argolis")
+
 # Initialize credentials and environment
-# Attempt to get the current project ID from the default environment
-try:
-    _, project_id = google.auth.default()
-except Exception:
-    project_id = os.environ.get("GOOGLE_CLOUD_PROJECT")
+# Attempt to get the current project ID from the .env file first, then environment, then default credentials
+project_id = os.getenv("GOOGLE_CLOUD_PROJECT")
+if not project_id:
+    try:
+        _, project_id = google.auth.default()
+    except Exception:
+        pass
 
 if project_id:
     os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
 
-# Recommended location for gemini-2.5-flash availability in Vertex AI
-os.environ["GOOGLE_CLOUD_LOCATION"] = "us-central1"
-os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
+# Set location and other configuration from environment or defaults
+os.environ["GOOGLE_CLOUD_LOCATION"] = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "True")
 
 # Initialize BigQuery client
 # We initialize it globally to rely on connection pooling.

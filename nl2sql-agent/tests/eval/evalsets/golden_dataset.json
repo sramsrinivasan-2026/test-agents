@@ -1,0 +1,9 @@
+[
+  {
+    "test_id": "TC-001",
+    "question": "what is the total fare amount from bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2015?",
+    "difficulty": "Simple",
+    "ground_truth_sql": "SELECT SUM(fare_amount) AS total_sales FROM bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2015",
+    "golden_response": "The total fare amount from `bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2015` is 1,889,606,618.77."
+  }
+]

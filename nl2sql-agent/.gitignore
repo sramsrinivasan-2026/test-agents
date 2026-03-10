@@ -109,6 +109,7 @@ celerybeat.pid
 
 # Environments
 .env
+.env.sriram-argolis
 .venv
 .venv*
 env/
@@ -197,6 +198,7 @@ my_env.tfvars
 .saved_chats
 .env
 .requirements.txt
+**/.adk/session.db
 
 # A2A Inspector
 tools/a2a-inspector/
